@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="detail-layout">
+  <div class="detail-image"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div>
+  <div class="detail-copy"><p class="eyebrow">{{ product.category.name }}</p><h1>{{ product.name }}</h1><p class="detail-price">₹{{ product.price }}</p><p>{{ product.description }}</p><p class="stock">● In stock: {{ product.stock }}</p>
+  <form method="post" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="button">Add to cart</button></form>
+  <form method="post" action="{% url 'wishlist_toggle' product.id %}">{% csrf_token %}<button class="text-button">{% if wished %}♥ Remove from wishlist{% else %}♡ Add to wishlist{% endif %}</button></form><p class="muted">Secure checkout · Easy shopping</p></div>
+</div>
+{% endblock %}

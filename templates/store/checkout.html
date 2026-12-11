@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Checkout{% endblock %}
+{% block content %}<div class="checkout-layout"><section><p class="eyebrow">ALMOST THERE</p><h2>Delivery details</h2><form method="post" class="checkout-form">{% csrf_token %}
+<label>Full name<input name="customer_name" required></label><label>Email address<input type="email" name="email" required></label><label>Phone number<input name="phone" required></label><label>Delivery address<textarea name="address" rows="4" required></textarea></label><button class="button">Place order</button></form></section>
+<aside class="summary"><h3>Your order</h3>{% for row in rows %}<p><span>{{ row.product.name }} × {{ row.quantity }}</span><strong>₹{{ row.line_total }}</strong></p>{% endfor %}<hr><p class="grand-total"><span>Total</span><strong>₹{{ total }}</strong></p><small class="muted">Demo checkout: no payment is collected.</small></aside></div>{% endblock %}

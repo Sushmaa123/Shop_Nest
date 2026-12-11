@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Your cart{% endblock %}
+{% block content %}<div class="section-head"><div><p class="eyebrow">YOUR BAG</p><h2>Shopping cart</h2></div></div>
+{% if rows %}<div class="cart-layout"><div class="cart-items">
+{% for row in rows %}<div class="cart-row"><img src="{{ row.product.image_url }}" alt=""><div class="cart-product"><strong>{{ row.product.name }}</strong><small>{{ row.product.category.name }}</small><b>₹{{ row.product.price }}</b></div>
+<form method="post" action="{% url 'update_cart' row.product.id %}" class="quantity-form">{% csrf_token %}<input type="number" name="quantity" min="1" max="{{ row.product.stock }}" value="{{ row.quantity }}"><button>Update</button></form>
+<form method="post" action="{% url 'remove_from_cart' row.product.id %}">{% csrf_token %}<button class="text-button">Remove</button></form><strong>₹{{ row.line_total }}</strong></div>{% endfor %}
+</div><aside class="summary"><h3>Order summary</h3><p><span>Subtotal</span><strong>₹{{ total }}</strong></p><p><span>Delivery</span><strong>Free</strong></p><hr><p class="grand-total"><span>Total</span><strong>₹{{ total }}</strong></p><a class="button full" href="{% url 'checkout' %}">Proceed to checkout</a></aside></div>
+{% else %}<div class="empty-state"><div>🛍️</div><h2>Your cart is waiting</h2><p>Add something lovely to get started.</p><a class="button" href="{% url 'home' %}">Continue shopping</a></div>{% endif %}{% endblock %}

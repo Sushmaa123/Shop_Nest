@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title|default:"Discover products" }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">THE EVERYDAY MARKETPLACE</p><h1>Find your next<br><span>favourite thing.</span></h1><p>Fresh picks across fashion, electronics, mobiles and food.</p><a class="button" href="#products">Explore products</a></div>
+  <div class="hero-art"><div class="hero-card">✦<br><strong>Good finds.<br>Great prices.</strong></div></div>
+</section>
+<section class="section-head" id="products"><div><p class="eyebrow">CURATED FOR YOU</p><h2>{{ page_title|default:"Popular products" }}</h2></div><span>{{ products|length }} products</span></section>
+<div class="category-pills">
+  {% for category in categories %}<a href="{% url 'category' category.slug %}" class="{% if selected_category == category.slug %}active{% endif %}">{{ category.name }}</a>{% endfor %}
+</div>
+<div class="product-grid">
+{% for product in products %}
+  <article class="product-card">
+    <a href="{% url 'product_detail' product.slug %}" class="product-image"><img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy"><span>{{ product.category.name }}</span></a>
+    <div class="product-info"><a class="product-name" href="{% url 'product_detail' product.slug %}">{{ product.name }}</a><div class="product-bottom"><strong>₹{{ product.price }}</strong><form method="post" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="add-button">+ Add</button></form></div></div>
+  </article>
+{% empty %}<p class="empty">No products found. Try another search.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Order placed{% endblock %}
+{% block content %}<div class="empty-state success"><div>✓</div><p class="eyebrow">ORDER CONFIRMED</p><h1>Thank you, {{ order.customer_name }}!</h1><p>Your demo order <strong>#{{ order.id }}</strong> has been placed.</p><p>Order total: <strong>₹{{ order.total }}</strong></p><a class="button" href="{% url 'home' %}">Continue shopping</a></div>{% endblock %}

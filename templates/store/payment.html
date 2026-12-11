@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Mock payment | ShopNest{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">DEVELOPMENT MODE · NO REAL PAYMENT</p>
+    <h1>Mock payment</h1>
+    <p>Order #{{ order.id }}</p>
+    <h2>₹{{ order.total }}</h2>
+    <p class="muted">This is a simulated checkout for development and demonstration. No card, bank, UPI, or PAN details are collected, and no money will be transferred.</p>
+    <form method="post" action="{% url 'mock_payment_result' order.id %}" class="mock-payment-actions">
+      {% csrf_token %}
+      <button class="button auth-submit" type="submit" name="outcome" value="success">Simulate successful payment</button>
+      <button class="button" type="submit" name="outcome" value="failure">Simulate failed payment</button>
+      <button class="text-button" type="submit" name="outcome" value="cancel">Cancel payment</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

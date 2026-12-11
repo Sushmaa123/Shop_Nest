@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">SHOPNEST ACCOUNT</p>
+    <h1>{{ page_title }}</h1>
+    <p class="auth-intro">{{ intro }}</p>
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}{{ field }}</label>
+        {% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}
+        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      {% endfor %}
+      {% if form.non_field_errors %}{% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}{% endif %}
+      <button class="button auth-submit">{{ button_label }}</button>
+    </form>
+    {% if auth_mode == "signup" %}<p class="auth-switch">Already have an account? <a href="{% url 'signin' %}">Sign in</a></p>
+    {% else %}<p class="auth-switch">New to ShopNest? <a href="{% url 'signup' %}">Create an account</a></p>{% endif %}
+  </div>
+</section>
+{% endblock %}
