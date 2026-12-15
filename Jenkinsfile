@@ -72,15 +72,21 @@ pipeline {
         }
 
         stage('Deploy Application') {
-            steps {
-                echo 'Starting ShopNest application...'
+    steps {
+        echo 'Starting ShopNest application...'
 
-                sh '''
-                    . venv/bin/activate
-                     python manage.py runserver 0.0.0.0:8000 
-                '''
-            }
-        }
+        sh '''
+            . venv/bin/activate
+
+            nohup python manage.py runserver 0.0.0.0:8000 \
+            > shopnest.log 2>&1 &
+
+            sleep 10
+
+            curl -f http://13.232.31.44:8000/
+        '''
+    }
+}
     }
 
     post {
