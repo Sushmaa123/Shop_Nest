@@ -54,7 +54,7 @@ pipeline {
                 echo 'Adding products to database...'
                 sh '''
                       . venv/bin/activate
-                      manage.py seed_products
+                     python manage.py seed_products
                  '''
             }
    }
