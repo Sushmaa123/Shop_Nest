@@ -85,7 +85,7 @@ pipeline {
     post {
 
         success {
-            echo 'ShopNest application deployed successfully!'
+            echo 'ShopNest application deployed successfully'
             echo 'Application URL: http://localhost:8000'
         }
 
