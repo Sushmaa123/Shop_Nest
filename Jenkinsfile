@@ -49,6 +49,16 @@ pipeline {
             }
         }
 
+        stage('Seed Products') {
+            steps {
+                echo 'Adding products to database...'
+                sh '''
+                      . venv/bin/activate
+                      manage.py seed_products
+                 '''
+            }
+   }
+
         stage('Django Application Check') {
             steps {
                 echo 'Checking Django application...'
