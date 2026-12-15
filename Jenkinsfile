@@ -102,7 +102,7 @@ pipeline {
     post {
 
         success {
-            echo 'ShopNest application deployed successfully'
+            echo 'ShopNest application deployed successfully!'
             echo 'Application URL: http://13.232.31.44:8000'
         }
 
