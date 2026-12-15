@@ -5,6 +5,7 @@ pipeline {
     environment {
         APP_PORT = '8000'
         APP_NAME = 'ShopNest'
+        DJANGO_SECRET_KEY = credentials('DJANGO_SECRET_KEY')
     }
 
     stages {
